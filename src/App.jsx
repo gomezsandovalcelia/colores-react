@@ -15,7 +15,7 @@ function App() {
   useEffect(() => { 
     fetch("https://sistema-colores-czha.onrender.com/colores", {
       headers: {
-        Authorization: `Bearer ${token}`
+        "Authorization": "Bearer " + token
       }
     })
     .then(res => res.json())

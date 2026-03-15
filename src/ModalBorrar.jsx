@@ -9,7 +9,7 @@ function ModalBorrar({id,borrarColor,setBorrando}){
                         fetch("https://sistema-colores-czha.onrender.com/borrar/" + id, {
                             method : "DELETE",
                             headers : {
-                                "Authorization": `Bearer ${token}`
+                                "Authorization": "Bearer " + token
                             }
                         })
                         .then(res => {

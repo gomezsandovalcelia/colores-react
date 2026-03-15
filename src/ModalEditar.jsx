@@ -19,7 +19,7 @@ function ModalEditar({setEditando, actualizarColor,r,g,b,id}){
                             return fetch ("https://sistema-colores-czha.onrender.com/actualizar/" + id, {
                                 method : "PATCH",
                                 headers : {
-                                    "Authorization": `Bearer ${token}`,
+                                    "Authorization": "Bearer " + token,
                                     "Content-Type" : "application/json"
                                 },
                                 body : JSON.stringify({r,g,b})

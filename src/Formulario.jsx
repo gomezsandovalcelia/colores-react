@@ -1,9 +1,11 @@
-import { useState } from "react"
+import { useState, useContext } from "react"
+import Contexto from './Contexto'
 
 function Formulario({crearColor}){
 
     let [textoInput,setTextoInput] = useState("")
     let [error,setError] = useState(false)
+    let { token } = useContext(Contexto)
 
 
     return <form onSubmit={ evento => {
@@ -31,6 +33,7 @@ function Formulario({crearColor}){
                                 method : "POST",
                                 headers : {
                                     "Content-Type" : "application/json",
+                                    "Authorization": `Bearer ${token}`
                                 },
                                 body : JSON.stringify({r,g,b})
                             })

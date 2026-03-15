@@ -1,7 +1,8 @@
-import { useState } from "react"
-
+import { useState, useContext } from "react"
+import Contexto from "./Contexto"
 function ModalEditar({setEditando, actualizarColor,r,g,b,id}){
-
+    
+    let { token } = useContext(Contexto)
     let [inputR, setInputR] = useState(r)
     let [inputG, setInputG] = useState(g)
     let [inputB, setInputB] = useState(b)
@@ -18,6 +19,7 @@ function ModalEditar({setEditando, actualizarColor,r,g,b,id}){
                             return fetch ("https://sistema-colores-czha.onrender.com/actualizar/" + id, {
                                 method : "PATCH",
                                 headers : {
+                                    "Authorization": `Bearer ${token}`,
                                     "Content-Type" : "application/json"
                                 },
                                 body : JSON.stringify({r,g,b})
